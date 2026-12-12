@@ -152,7 +152,7 @@ pub enum JobsCommand {
     },
     /// Submit a new job
     Submit {
-        /// Workload slug (e.g., "llm-chat", "sdxl")
+        /// Cargo slug (e.g., "gguf-qwen3.5-4b")
         #[arg(short, long)]
         workload: String,
 
