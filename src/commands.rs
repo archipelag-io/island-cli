@@ -12,7 +12,7 @@ use crate::output;
 
 pub async fn run(cli: Cli) -> Result<()> {
     match cli.command {
-        Command::Auth { command } => run_auth(command).await,
+        Command::Auth { command } => run_auth(command, &cli.api_url).await,
         Command::Completion { shell } => {
             let mut cmd = <Cli as clap::CommandFactory>::command();
             clap_complete::generate(shell, &mut cmd, "island", &mut io::stdout());
@@ -56,7 +56,7 @@ pub async fn run(cli: Cli) -> Result<()> {
 
 // --- Auth ---
 
-async fn run_auth(command: AuthCommand) -> Result<()> {
+async fn run_auth(command: AuthCommand, api_url: &str) -> Result<()> {
     match command {
         AuthCommand::Login { key } => {
             let api_key = match key {
@@ -78,7 +78,7 @@ async fn run_auth(command: AuthCommand) -> Result<()> {
             }
 
             // Verify the key works
-            let client = ApiClient::new("https://api.archipelag.io", &api_key)?;
+            let client = ApiClient::new(api_url, &api_key)?;
             let account = client
                 .get_account()
                 .await
@@ -106,7 +106,7 @@ async fn run_auth(command: AuthCommand) -> Result<()> {
                     println!("Config: {}", Config::path()?.display());
 
                     // Try to verify
-                    match ApiClient::new("https://api.archipelag.io", key) {
+                    match ApiClient::new(api_url, key) {
                         Ok(client) => match client.get_account().await {
                             Ok(account) => {
                                 println!(
