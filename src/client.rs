@@ -47,7 +47,7 @@ impl ApiClient {
 
         let body = resp.text().await.unwrap_or_default();
         let msg = if let Ok(err) = serde_json::from_str::<ApiError>(&body) {
-            err.error.or(err.message).unwrap_or(body)
+            err.message.or(err.error).unwrap_or(body)
         } else {
             body
         };
