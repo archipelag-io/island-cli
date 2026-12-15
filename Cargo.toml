@@ -1,6 +1,6 @@
 [package]
 name = "island-cli"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 description = "CLI for the Archipelag.io distributed compute network"
 license = "MIT"
