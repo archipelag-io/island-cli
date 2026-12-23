@@ -1,4 +1,9 @@
-# island-cli
+<a href="https://docs.archipelag.io/sdks/cli/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <img src=".github/assets/banner-light.png" alt="Archipelag.io banner: chat and run Jobs from your terminal.">
+  </picture>
+</a>
 
 Command-line interface for the [Archipelag.io](https://archipelag.io) distributed compute network.
 
@@ -8,16 +13,14 @@ The binary is called `island`.
 
 ## Install
 
+### Download
+
+The [latest release](https://github.com/archipelag-io/island-cli/releases/latest) has archives for Linux, macOS and Windows, each with a SHA-256 checksum.
+
 ### From source
 
 ```bash
 cargo install --git https://github.com/archipelag-io/island-cli
-```
-
-### From crates.io
-
-```bash
-cargo install island-cli
 ```
 
 ## Quick Start
